@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Quel personnage du cabinet de Sashi es-tu ?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#120a1f;--card:#1e1133;--card2:#2a1948;--ink:#f0e9ff;--mute:#a893cf;--acc:#c08bff;--accink:#120a1f;--line:#4b2d85;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,#2d1654,var(--bg));background-color:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:500;display:flex;justify-content:center;padding:22px 14px}
+main{width:100%;max-width:580px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px 20px}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.05;font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(20px,5.6vw,25px);line-height:1.25;font-weight:700;margin:0 0 18px}
+p{line-height:1.55;margin:0 0 16px;max-width:60ch}
+.cross{width:34px;height:34px;margin-bottom:14px;background:var(--acc);clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:0 0 6px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.cnt{color:var(--mute);font-size:14px;margin:0 0 18px}
+.opt,.go,.back{display:block;width:100%;text-align:left;font:inherit;font-weight:700;font-size:17px;line-height:1.35;color:var(--ink);background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px;cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--acc)}
+.opt:active,.go:active{transform:scale(.985)}
+.go{background:var(--acc);color:var(--accink);border-color:var(--acc);text-align:center;font-weight:800}
+.back{width:auto;display:inline-block;background:transparent;border:0;color:var(--mute);padding:8px 4px;min-height:44px;font-size:15px;margin:6px 0 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.tag{color:var(--mute);font-size:15px;margin:0 0 4px}
+.name{font-size:clamp(40px,12vw,60px);line-height:1;font-weight:800;color:var(--acc);margin:0 0 12px;word-break:break-word}
+.bubble{background:var(--card2);border-left:5px solid var(--acc);border-radius:10px;padding:13px 15px;margin:16px 0;font-size:19px;font-weight:700;line-height:1.4}
+.row{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:15px}
+.row b{width:92px;font-weight:700;flex:none}
+.row .bar{flex:1;margin:0}
+.row span{width:42px;text-align:right;color:var(--mute);flex:none}
+h3{font-size:16px;margin:22px 0 10px;color:var(--mute);font-weight:700}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<main><section class="card" id="app" aria-live="polite"></section></main>
+<script>
+var R={
+sieurking:{n:"Sieurking",c:"Sans clan (le meilleur perso, selon lui)",d:"Combattant qui s’entraîne énormément, ragebaiter officiel : têtu, éloquent, drôle… et un peu problématique. Il parle fort, il rage, il commère.",r:"« femmelle »"},
+sashi:{n:"Sashi",c:"Nara ou Senju",d:"Médecin pas très douée mais très motivée. Rire de cochon, susceptible, gentille, artiste, et future aide-soignante pour de vrai.",r:"« attendez ma connexion pue la merde, j’ouvre la fenêtre »"},
+ade:{n:"Adé",c:"Hatori",d:"Très premier degré, honnête, un peu colérique, fan de lapins et game artiste. Médecin qui s’en fout, mais mieux vaut ne pas la chercher.",r:"« Les hommes ont pas d’hygiène, si je touche leurs barbes j’vais avoir des boutons »"},
+quatarck:{n:"Quatarck",c:"Sans clan",d:"Jeune mais on lui donnerait 40 ans. Combattant qui rage après chaque défaite, brûle de l’eau, et tout le monde ne l’aime pas… mais on s’y fait.",r:"« MAIS JE SUIS PAS GAYYYY »"},
+naout:{n:"Naout",c:"Hookie",d:"Timide, introverti, gentil et breton. Médecin qui s’en fout, rôliste avec le mass. Son ex ? Il en parle assez vite.",r:"« salut, mon ex c’est Loïc »"},
+pelouse:{n:"Pelouse",c:"Kibin, Hatori ou sans clan (il hésite)",d:"Extrême, drôle, gentil et amical. Combattant qui perd mais s’en fout, et personne ne sait trop où le ranger : il est de niche.",r:"« on va bruler tout les gays ! »"},
+kylo:{n:"Kylo",c:"Hyuga",d:"Boulanger, chill et amical. Combattant fort qui s’en fout, avec un petit passé d’amitiés douteuses derrière lui.",r:"« Une baguette tradition, ça se mérite ! »"},
+skying:{n:"Skying",c:"Hyuga",d:"Le sage du groupe, ancien responsable MJ. Combattant fort, chill, qui boost Sashi dès qu’il peut.",r:"« salut je Boost MJ Sashi :) »"},
+sinbad:{n:"Sinbad",c:"Uzumaki",d:"BDG de service, il organise le Shinoda show et boost les Uzumaki. Combattant si fort qu’une de ses spécialités a été nerf après une défaite. Mais c’est une dinde : il paie trop pour ses potes. On le voit moins depuis GTA 6.",r:"« Sashi, mashallah t’es trop belle »"}
+};
+var Q=[
+["Sur Shinoda, tu es plutôt…",[
+["Combattant : je m’entraîne énormément",{sieurking:3,kylo:3,skying:3,sinbad:3}],
+["Combattant… mais je perds souvent",{quatarck:3,pelouse:3}],
+["Médecin de terrain (pas très doué)",{sashi:3,ade:3,naout:3}]]],
+["Tu perds un fight. Ta réaction ?",[
+["Je rage, c’est injuste",{sieurking:2,quatarck:2,sashi:2,ade:1}],
+["Je veux un nerf de celui qui m’a battu",{sinbad:4}],
+["Je m’en fous, on recommence",{kylo:2,skying:2,pelouse:2,naout:2,ade:2}]]],
+["Ton clan préféré sur Shinoda ?",[
+["Aucun clan, c’est le meilleur perso",{sieurking:3,quatarck:3,pelouse:1}],
+["Uzumaki",{sinbad:4}],
+["Hyuga",{kylo:3,skying:3}],
+["Nara ou Senju",{sashi:4}],
+["Hatori",{ade:3,pelouse:1}],
+["Hookie",{naout:4}],
+["Kibin",{pelouse:3}]]],
+["Tu sais cuisiner ?",[
+["Je brûle de l’eau",{ade:2,quatarck:2,sinbad:2}],
+["Je fais des pâtes",{sieurking:2,naout:2,skying:2}],
+["Oui, sans problème",{sashi:2,kylo:3,pelouse:2}]]],
+["Tu sais parler ?",[
+["Oui, et fort",{sieurking:3,sashi:1,ade:1}],
+["Oui, normalement",{kylo:2,skying:2,sashi:1,pelouse:1,sinbad:1}],
+["Oui, mais je suis timide",{naout:3}],
+["Pas vraiment",{quatarck:4}]]],
+["Ton RP, il est comment ?",[
+["Excellent, je prends mon temps",{skying:2,kylo:2,naout:2}],
+["Plutôt nul, on va dire",{quatarck:4}],
+["Très premier degré",{ade:4}],
+["Extrême, je vais trop loin",{pelouse:3,sieurking:1}],
+["Je fais surtout le show",{sinbad:3}]]],
+["Pour tes potes, tu es…",[
+["Celui qui paie tout, trop souvent",{sinbad:4}],
+["Celui qui les boost",{skying:3,sashi:1}],
+["Celui qui les chambre",{sieurking:3,pelouse:1}],
+["Celui qui écoute",{naout:2,kylo:2}]]],
+["Ton caractère, c’est surtout…",[
+["Têtu",{sieurking:4}],
+["Susceptible",{sashi:3,ade:1}],
+["Chill",{kylo:3,skying:2,pelouse:1}],
+["Gentil et discret",{naout:3,pelouse:1}],
+["Colérique",{ade:3,sashi:1,quatarck:1}]]],
+["Un animal qui te ressemble ?",[
+["Le lapin",{ade:4}],
+["Le renard topaze",{naout:4}],
+["La dinde",{sinbad:4}],
+["Le cochon (surtout pour le rire)",{sashi:4}],
+["Aucun, je suis un humain",{sieurking:1,quatarck:1,pelouse:1,kylo:1,skying:1}]]],
+["Dans le groupe, tu es…",[
+["Le sage, ancien responsable MJ",{skying:4}],
+["L’organisateur du Shinoda show",{sinbad:4}],
+["L’artiste",{sashi:3,ade:2}],
+["Le boulanger",{kylo:4}],
+["Celui qui lance les embrouilles",{sieurking:3,quatarck:1}],
+["Le discret",{naout:3}]]],
+["Avec les gens, tu es plutôt…",[
+["Je drague tout le monde (BDG)",{sinbad:4}],
+["Je ragebait pour le plaisir",{sieurking:4}],
+["Tout le monde ne m’aime pas",{quatarck:4}],
+["Amical avec tout le monde",{kylo:2,pelouse:3,skying:1}],
+["Je suis proche de très peu de gens",{naout:3}]]],
+["Ta connexion internet ?",[
+["Elle pue, j’ouvre la fenêtre",{sashi:4}],
+["Ça va, mais je ne me connecte plus depuis GTA 6",{sinbad:4}],
+["Parfaite, je ne me plains jamais",{skying:2,kylo:2,pelouse:1}],
+["Je rage dessus",{sieurking:2,quatarck:2,ade:1}]]],
+["Ton passé ?",[
+["Ancien responsable MJ",{skying:4}],
+["Anciens amis un peu problématiques",{kylo:4}],
+["Un ex dans le groupe",{naout:4}],
+["Rien de spécial, que du chaos",{pelouse:2,sieurking:1,quatarck:1,sashi:1,ade:1,sinbad:1}]]],
+["Dernière question : quelle réplique te ressemble le plus ?",[
+["« femmelle »",{sieurking:5}],
+["« attendez ma connexion pue la merde, j’ouvre la fenêtre »",{sashi:5}],
+["« Les hommes ont pas d’hygiène, si je touche leurs barbes j’vais avoir des boutons »",{ade:5}],
+["« MAIS JE SUIS PAS GAYYYY »",{quatarck:5}],
+["« salut, mon ex c’est Loïc »",{naout:5}],
+["« on va tout brûler ! »",{pelouse:5}],
+["« Une baguette tradition, ça se mérite ! »",{kylo:5}],
+["« salut je Boost MJ Sashi :) »",{skying:5}],
+["« Sashi, mashallah t’es trop belle »",{sinbad:5}]]]
+];
+var app=document.getElementById("app"),ans=[];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function bar(p){var b=el("div","bar"),i=el("i");i.style.width=p+"%";b.append(i);return b}
+function intro(){
+  ans=[];app.replaceChildren();
+  app.append(el("div","cross"),el("h1","","Quel personnage du cabinet de Sashi es-tu ?"),
+    el("p","","Le docteur Sashi te pose "+Q.length+" questions sur Shinoda et sur toi. Chaque réponse rapporte des points à plusieurs patients : à la fin, le plus proche de toi gagne."));
+  var b=el("button","go","Commencer la consultation");b.onclick=function(){show(0)};app.append(b);
+}
+function show(i){
+  var q=Q[i];app.replaceChildren();
+  app.append(bar(i/Q.length*100),el("p","cnt","Question "+(i+1)+" sur "+Q.length),el("h2","",q[0]));
+  q[1].forEach(function(o,j){var b=el("button","opt",o[0]);b.onclick=function(){ans[i]=j;i+1<Q.length?show(i+1):result()};app.append(b)});
+  if(i>0){var k=el("button","back","Question précédente");k.onclick=function(){ans.length=i;show(i-1)};app.append(k)}
+}
+function result(){
+  var s={},t=0,k;for(k in R)s[k]=0;
+  ans.forEach(function(j,i){var pts=Q[i][1][j][1];for(k in pts){s[k]+=pts[k];t+=pts[k]}});
+  var rk=Object.keys(s).sort(function(a,b){return s[b]-s[a]||Math.random()-.5});
+  var p=R[rk[0]];app.replaceChildren();
+  app.append(el("p","tag","Ton dossier est prêt. Tu es…"),el("div","name",p.n),el("p","",p.d),el("div","bubble",p.r),el("p","tag","Clan préféré : "+p.c),el("h3","","Tes patients les plus proches"));
+  rk.slice(0,4).forEach(function(c){
+    var pc=Math.round(s[c]/t*100),r=el("div","row");
+    r.append(el("b","",R[c].n),bar(Math.min(100,pc*2.4)),el("span","",pc+"%"));app.append(r);
+  });
+  var b=el("button","go","Refaire la consultation");b.style.marginTop="22px";b.onclick=intro;app.append(b);
+}
+intro();
+</script>
+</body>
+</html>
